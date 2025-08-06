@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE `intakeprogress` MODIFY `date` DATE NOT NULL DEFAULT (CURRENT_DATE);
+
+-- AlterTable
+ALTER TABLE `meals` MODIFY `date` DATE NOT NULL DEFAULT (CURRENT_DATE);

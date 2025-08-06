@@ -1,0 +1,119 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  intakeProgress IntakeProgress[]
+  profile        Profile?
+  chatMessages   ChatMessages[]
+  meals          Meals[]
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+model Profile {
+  id                Int     @id @default(autoincrement())
+  userId            Int     @unique
+  imageURL          String?
+  age               Int
+  gender            Gender  @default(MALE)
+  height            Float?
+  currentWeight     Float?
+  goalWeight        Float?
+  activityLevel     String?
+  dietaryPreference String?
+  allergies         String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+}
+
+model IntakeProgress {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  calories     Float
+  protein      Float
+  carbs        Float
+  fats         Float
+  goalCalories Float
+  goalProtein  Float
+  goalCarbs    Float
+  goalFats     Float
+  date         DateTime @default(dbgenerated("(CURRENT_DATE)")) @db.Date
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([userId, date])
+}
+
+enum ChatRole {
+  USER
+  ASSISTANT
+}
+
+model ChatMessages {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  message   String   @db.MediumText
+  createdAt DateTime @default(now())
+  role      ChatRole @default(USER)
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Meals {
+  id           Int     @id @default(autoincrement())
+  userId       Int
+  brand        String?
+  imageURL     String?
+  name         String
+  calories     Float
+  protein      Float
+  carbs        Float
+  fats         Float
+  healthRating String
+  cholesterol  Float?
+  sodium       Float?
+  saturatedFat Float?
+  sugars       Float?
+  salt         Float?
+  allergens    String  @default("[]")
+  traces       String  @default("[]")
+  ingredients  String? @db.MediumText
+
+  date      DateTime @default(dbgenerated("(CURRENT_DATE)")) @db.Date
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+}

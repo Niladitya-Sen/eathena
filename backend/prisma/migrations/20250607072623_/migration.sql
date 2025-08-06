@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `meals` MODIFY `date` DATE NOT NULL DEFAULT (CURRENT_DATE);

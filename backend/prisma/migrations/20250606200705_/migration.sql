@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `profile` ADD COLUMN `gender` ENUM('MALE', 'FEMALE', 'OTHER') NOT NULL DEFAULT 'MALE';

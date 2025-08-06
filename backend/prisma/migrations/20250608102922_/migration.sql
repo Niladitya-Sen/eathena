@@ -1,0 +1,13 @@
+-- AlterTable
+ALTER TABLE `intakeprogress` MODIFY `date` DATE NOT NULL DEFAULT (CURRENT_DATE);
+
+-- AlterTable
+ALTER TABLE `meals` ADD COLUMN `allergens` VARCHAR(191) NOT NULL DEFAULT '[]',
+    ADD COLUMN `cholesterol` DOUBLE NULL,
+    ADD COLUMN `ingredients` VARCHAR(191) NOT NULL DEFAULT '[]',
+    ADD COLUMN `salt` DOUBLE NULL,
+    ADD COLUMN `saturatedFat` DOUBLE NULL,
+    ADD COLUMN `sodium` DOUBLE NULL,
+    ADD COLUMN `sugars` DOUBLE NULL,
+    ADD COLUMN `traces` VARCHAR(191) NOT NULL DEFAULT '[]',
+    MODIFY `date` DATE NOT NULL DEFAULT (CURRENT_DATE);
